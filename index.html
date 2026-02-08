@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSIS ADHIKARA 2025/2026</title>
+
+<link rel="icon" href="logo-adhikara.png">
+
+<style>
+:root{
+  --blue:#0B3C5D;
+  --gold:#D4AF37;
+  --white:#ffffff;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background:#f4f6f8;
+  color:#222;
+  overflow-x:hidden;
+}
+
+/* WATERMARK LOGO */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("logo-adhikara.png") center/420px no-repeat;
+  opacity:0.04;
+  z-index:-1;
+}
+
+/* LOADING LOGO */
+#loader{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#06283d,var(--blue));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+#loader img{
+  width:160px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.1);opacity:.8;}
+  100%{transform:scale(1);opacity:1;}
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,var(--blue),#06283d);
+  color:white;
+  text-align:center;
+  padding:60px 20px;
+  animation:fadeDown 1.2s ease;
+}
+header img{
+  width:130px;
+  margin-bottom:15px;
+}
+header h1{color:var(--gold);font-size:2.3em;}
+header p{font-style:italic;margin-top:8px;}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background:#000;
+}
+nav a{
+  color:white;
+  padding:12px 18px;
+  text-decoration:none;
+  font-weight:600;
+}
+nav a:hover{
+  background:var(--gold);
+  color:black;
+}
+
+/* SECTION */
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:50px 20px;
+}
+h2{
+  color:var(--blue);
+  border-left:6px solid var(--gold);
+  padding-left:12px;
+  margin-bottom:20px;
+}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+  animation:fadeUp 1s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* SLIDER */
+.slider{
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+}
+.slides{
+  display:flex;
+  width:300%;
+  animation:slide 12s infinite;
+}
+.slides img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+@keyframes slide{
+  0%{transform:translateX(0);}
+  33%{transform:translateX(-100%);}
+  66%{transform:translateX(-200%);}
+  100%{transform:translateX(0);}
+}
+
+/* FOOTER */
+footer{
+  background:var(--blue);
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  header h1{font-size:1.8em;}
+  .slides img{height:200px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img src="logo-adhikara.png" alt="Loading Logo">
+</div>
+
+<header>
+  <img src="logo-adhikara.png">
+  <h1>ANGKATAN ADHIKARA</h1>
+  <h3>OSIS SMAN 27 Garut</h3>
+  <p>Masa Bakti 2025/2026</p>
+  <p><strong>“Berintegritas dalam Aksi, Berdampak untuk Negeri”</strong></p>
+</header>
+
+<nav>
+  <a href="#tentang">Tentang</a>
+  <a href="#visi">Visi & Misi</a>
+  <a href="#galeri">Galeri</a>
+</nav>
+
+<section id="tentang">
+  <h2>Tentang Angkatan</h2>
+  <div class="card">
+    ADHIKARA adalah angkatan OSIS yang menjunjung tinggi nilai Amanah,
+    Disiplin, Harmonis, Inspiratif, Kreatif, Aktif, Responsif, dan Akuntabel.
+  </div>
+</section>
+
+<section id="visi">
+  <h2>Visi & Misi</h2>
+  <div class="card">
+    <strong>Visi:</strong> Kreatif, Kolaboratif, dan Kontributif.
+    <br><br>
+    <strong>Misi:</strong>
+    <ul>
+      <li>Inovasi kegiatan OSIS</li>
+      <li>Kolaborasi seluruh elemen sekolah</li>
+      <li>Aksi nyata untuk kemajuan sekolah</li>
+    </ul>
+  </div>
+</section>
+
+<section id="galeri">
+  <h2>Galeri & Dokumentasi</h2>
+  <div class="slider">
+    <div class="slides">
+      <img src="https://picsum.photos/800/400?1">
+      <img src="https://picsum.photos/800/400?2">
+      <img src="https://picsum.photos/800/400?3">
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 OSIS SMAN 27 Garut – Angkatan ADHIKARA
+</footer>
+
+<script>
+window.onload = function(){
+  document.getElementById("loader").style.display = "none";
+};
+</script>
+
+</body>
+</html>
